@@ -10,7 +10,14 @@ int main(void) {
     int ch;
 
     while ((ch = getchar()) != EOF && ch != '\n') {
-        if (ch == '(' || ch == '[' || ch == '{') {
+        char closing = '\0';
+        switch (ch) {
+            case '(': closing = ')'; break;
+            case '[': closing = ']'; break;
+            case '{': closing = '}'; break;
+        }
+
+        if (closing != '\0') {
             if (size == capacity) {
                 if (capacity > SIZE_MAX / 2) {
                     free(stack);
@@ -27,10 +34,10 @@ int main(void) {
                 stack = new_stack;
                 capacity = new_capacity;
             }
-            stack[size++] = (char)ch;
+            stack[size] = closing;
+            size++;
         } else if (ch == ')' || ch == ']' || ch == '}') {
-            char expected = ch == ')' ? '(' : ch == ']' ? '[' : '{';
-            if (size == 0 || stack[size - 1] != expected) {
+            if (size == 0 || stack[size - 1] != ch) {
                 valid = 0;
                 break;
             }

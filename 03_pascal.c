@@ -1,5 +1,13 @@
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+void free_rows(unsigned long long **rows, int count) {
+    for (int i = 0; i < count; i++) {
+        free(rows[i]);
+    }
+    free(rows);
+}
 
 int main(void) {
     int n;
@@ -22,17 +30,21 @@ int main(void) {
         rows[i] = malloc((i + 1) * sizeof(unsigned long long));
         if (rows[i] == NULL) {
             printf("Ошибка: не хватило памяти\n");
-            for (int k = 0; k < i; k++) {
-                free(rows[k]);
-            }
-            free(rows);
+            free_rows(rows, i);
             return 1;
         }
 
         rows[i][0] = 1;
         rows[i][i] = 1;
         for (int j = 1; j < i; j++) {
-            rows[i][j] = rows[i - 1][j - 1] + rows[i - 1][j];
+            unsigned long long left = rows[i - 1][j - 1];
+            unsigned long long right = rows[i - 1][j];
+            if (left > ULLONG_MAX - right) {
+                fputs("Ошибка: коэффициент слишком большой\n", stderr);
+                free_rows(rows, i + 1);
+                return 1;
+            }
+            rows[i][j] = left + right;
         }
     }
 
@@ -46,10 +58,7 @@ int main(void) {
         printf("\n");
     }
 
-    for (int i = 0; i < n; i++) {
-        free(rows[i]);
-    }
-    free(rows);
+    free_rows(rows, n);
 
     return 0;
 }

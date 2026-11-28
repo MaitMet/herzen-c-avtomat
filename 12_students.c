@@ -15,12 +15,15 @@ typedef struct {
 
 int compare_dates(Date a, Date b) {
     if (a.year != b.year) {
-        return a.year - b.year;
+        return a.year < b.year ? -1 : 1;
     }
     if (a.month != b.month) {
-        return a.month - b.month;
+        return a.month < b.month ? -1 : 1;
     }
-    return a.day - b.day;
+    if (a.day != b.day) {
+        return a.day < b.day ? -1 : 1;
+    }
+    return 0;
 }
 
 int compare_students(const void *p1, const void *p2) {
