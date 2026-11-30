@@ -55,8 +55,9 @@ int main(void) {
     }
 
     for (int i = 0; i < n; i++) {
-        if (scanf("%99s %d %d %d", students[i].surname, &students[i].birth.day,
-                  &students[i].birth.month, &students[i].birth.year) != 4) {
+        Student *student = &students[i];
+        if (scanf("%99s %d %d %d", student->surname, &student->birth.day,
+                  &student->birth.month, &student->birth.year) != 4) {
             printf("Ошибка: неверные данные студента номер %d\n", i + 1);
             free(students);
             return 1;
@@ -66,8 +67,9 @@ int main(void) {
     qsort(students, n, sizeof(Student), compare_students);
 
     for (int i = 0; i < n; i++) {
-        printf("%s %d %d %d\n", students[i].surname, students[i].birth.day,
-               students[i].birth.month, students[i].birth.year);
+        const Student *student = &students[i];
+        printf("%s %d %d %d\n", student->surname, student->birth.day,
+               student->birth.month, student->birth.year);
     }
 
     free(students);
